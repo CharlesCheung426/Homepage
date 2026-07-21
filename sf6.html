@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SF6 Notebook — Zijian Zhang</title>
+<meta name="description" content="Street Fighter 6 notebook: combos, pressure, and anti-strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Tangerine:wght@400;700&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7; --paper-2:#efe8d9;
+  --ink:#2a2521; --ink-soft:#5b5249; --ink-light:#8c8275;
+  --seal:#b5482a; --sage:#7c8a72;
+  --rule:#e2d8c5; --rule-soft:#ece4d3;
+  --serif:'Cormorant Garamond',serif;
+  --cn:'Cormorant Garamond',serif;
+  --brush:'Tangerine',cursive;
+  --hand:'Petit Formal Script',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--cn);line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 20% 0%,rgba(181,72,42,.04),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 100%,rgba(124,138,114,.05),transparent 60%);
+  background-attachment:fixed;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 40px 60px;position:relative;z-index:1}
+.skip{position:absolute;left:-9999px;top:0;background:var(--seal);color:#fff;padding:10px 16px;z-index:1000}
+.skip:focus{left:0}
+a{color:var(--seal);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+a:hover{border-bottom-color:var(--seal)}
+a:focus-visible{outline:1px solid var(--seal);outline-offset:3px}
+
+/* top */
+.topbar{padding:42px 0 0;text-align:center;border-bottom:1px solid var(--rule-soft);padding-bottom:28px}
+.brand-cn{font-family:var(--brush);font-weight:700;font-size:2rem;color:var(--ink);letter-spacing:.02em}
+.brand-en{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--ink-light);margin-top:2px;letter-spacing:.08em}
+.nav{margin:22px 0 0;display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+.nav a{font-family:var(--cn);font-size:.82rem;color:var(--ink-soft);letter-spacing:.15em;border-bottom:none}
+.nav a:hover{color:var(--seal);border-bottom:none}
+
+/* page head */
+.page-head{padding:48px 0 28px;text-align:center}
+.seal{
+  display:inline-block;width:42px;height:42px;border-radius:6px;
+  background:var(--seal);color:#f6f1e7;font-family:var(--cn);font-weight:700;
+  font-size:1rem;line-height:42px;text-align:center;
+  transform:rotate(-4deg);margin-bottom:18px;
+  box-shadow:0 2px 0 rgba(0,0,0,.06);
+}
+.page-head h1{
+  font-family:var(--brush);font-weight:700;
+  font-size:clamp(2.8rem,8vw,4.4rem);line-height:1;
+  color:var(--ink);margin:0 0 8px;letter-spacing:.02em;
+}
+.page-head .en{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:1.2rem;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:10px;
+}
+.page-head .lede{font-size:1rem;color:var(--ink-light);font-weight:300;margin:0}
+
+/* tabs */
+.views{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:8px 0 0}
+.vtab{
+  font-family:var(--serif);font-style:italic;font-size:.95rem;
+  color:var(--ink-soft);background:transparent;border:none;border-bottom:1px solid transparent;
+  padding:6px 2px;cursor:pointer;letter-spacing:.04em;transition:color .3s,border-color .3s;
+}
+.vtab:hover{color:var(--seal)}
+.vtab.active{color:var(--seal);border-bottom-color:var(--seal)}
+.chartabs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 8px}
+.ctab{
+  font-family:var(--cn);font-size:.9rem;color:var(--ink-soft);
+  background:rgba(255,255,255,.35);border:1px solid var(--rule);border-radius:4px;
+  padding:6px 16px;cursor:pointer;letter-spacing:.06em;transition:color .3s,border-color .3s;
+}
+.ctab:hover{color:var(--ink);border-color:var(--seal)}
+.ctab.active{color:var(--seal);border-color:var(--seal);background:rgba(181,72,42,.06)}
+
+.panel{display:none}
+.panel.active{display:block}
+
+/* sections */
+section{padding:42px 0;border-top:1px solid var(--rule-soft)}
+.sec-grid{display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start}
+.sec-cn{font-family:var(--cn);font-weight:500;font-size:1.5rem;color:var(--ink);letter-spacing:.12em;margin:0}
+.sec-en{font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--ink-light);letter-spacing:.06em;margin-top:4px}
+.sec-num{font-family:var(--serif);font-style:italic;color:var(--seal);font-size:.85rem;margin-right:8px}
+p{margin:0 0 14px;color:var(--ink-soft);font-weight:300}
+
+/* combo / opp cards */
+.combo,.opp{
+  border:1px solid var(--rule);border-radius:4px;padding:20px 22px;
+  margin-bottom:16px;background:rgba(255,255,255,.35);
+  transition:border-color .3s,transform .3s;
+}
+.combo:hover,.opp:hover{border-color:var(--seal);transform:translateY(-2px)}
+.combo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.notation{
+  font-family:var(--serif);font-size:1.05rem;color:var(--ink);
+  background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:4px 12px;
+}
+.situation,.dmg{
+  font-family:var(--serif);font-style:italic;font-size:.8rem;
+  color:var(--ink-light);letter-spacing:.04em;
+}
+.situation::before{content:"· ";color:var(--seal)}
+.dmg::before{content:"· ";color:var(--seal)}
+.pressure{
+  font-size:.95rem;color:var(--ink-soft);font-weight:300;
+  border-left:2px solid var(--seal);padding:8px 0 8px 14px;margin-top:12px;
+}
+.pressure .lbl{color:var(--seal);font-style:italic;font-family:var(--serif)}
+.opp h3{font-family:var(--cn);font-weight:500;font-size:1.15rem;color:var(--ink);margin:0 0 12px;letter-spacing:.04em}
+.move{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule-soft)}
+.move:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.mv-name{
+  font-family:var(--serif);font-size:.95rem;color:var(--ink);
+  background:var(--paper);border:1px solid var(--rule);border-radius:4px;
+  padding:3px 10px;display:inline-block;margin-bottom:8px;
+}
+.counter{color:var(--ink-soft);font-size:1rem;margin:0;font-weight:300}
+.counter .lbl{color:var(--seal);font-family:var(--serif);font-style:italic}
+
+.totop{
+  position:fixed;bottom:26px;right:26px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--rule);background:var(--paper);color:var(--seal);
+  font-size:1em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .4s,transform .4s,visibility .4s,border-color .3s;z-index:60;
+  font-family:var(--serif);
+}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{border-color:var(--seal)}
+
+footer{padding:40px 0 20px;text-align:center;border-top:1px solid var(--rule-soft);margin-top:20px}
+footer .seal-sm{
+  display:inline-block;width:28px;height:28px;border-radius:4px;background:var(--seal);
+  color:#f6f1e7;font-family:var(--cn);font-size:.75rem;line-height:28px;
+  transform:rotate(-3deg);margin-bottom:12px;
+}
+footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--ink-light)}
+
+@media (max-width:760px){
+  .wrap{padding:0 22px 48px}
+  .sec-grid{grid-template-columns:1fr;gap:14px}
+  .page-head{padding:36px 0 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .combo:hover,.opp:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap" id="main">
+  <div class="topbar">
+    <div class="brand-cn">Zijian Zhang</div>
+    <div class="brand-en">letters &middot; light</div>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#projects">Works</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+
+  <header class="page-head">
+    <div class="seal">S</div>
+    <h1>SF6 Notebook</h1>
+    <div class="en">combos &middot; pressure &middot; anti-strategy</div>
+    <p class="lede">A quiet record of Street Fighter 6 practice.</p>
+    <div class="views" role="tablist">
+      <button class="vtab active" data-view="mine">My Characters</button>
+      <button class="vtab" data-view="anti">Anti-Strategy</button>
+    </div>
+  </header>
+
+  <main id="view-mine">
+    <div class="chartabs">
+      <button class="ctab active" data-char="c1">特瑞 Terry</button>
+      <button class="ctab" data-char="c2">Character 2</button>
+    </div>
+
+    <div class="panel active" data-panel="c1">
+      <section>
+        <div class="sec-grid">
+          <div class="sec-head">
+            <h2 class="sec-cn"><span class="sec-num">i.</span>训练笔记</h2>
+            <div class="sec-en">training drills</div>
+          </div>
+          <div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">5LP &gt; 2LK &gt; 5LP 三点确认</code>
+                <span class="situation">Hit-confirm</span>
+              </div>
+              <p>站轻拳、蹲轻脚、站轻拳三点确认，打中接重升龙。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">2MK TC</code>
+                <span class="situation">Hit / Block</span>
+              </div>
+              <p>蹲中脚 TC，打中接重冲拳，打防绿冲。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">DR 5LP / 2MP</code>
+                <span class="situation">绿冲进攻</span>
+              </div>
+              <p>绿冲进攻：一般绿冲站轻拳、蹲中拳。打中接绿冲或 OD 肩撞，打防中波。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">2MK DR &gt; 5LP(+3) &gt; 2HP &gt; 重肩撞 &gt; 放帧 623HK &gt; 623LP</code>
+                <span class="situation">Pressure drill</span>
+              </div>
+              <p>设置对面格挡后出 OD 升龙，练习如下：下中脚绿冲，打防点轻拳 +3，打中接下重拳、重肩撞，放帧反摇重脚、反摇轻拳。</p>
+              <div class="pressure"><span class="lbl">Pressure — </span>训练格挡后的帧优势压制与放帧混合。</div>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">5HP</code>
+                <span class="situation">Hit</span>
+              </div>
+              <p>站重拳，打中绿冲或 OD 肩撞。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">跳入 &gt; 5HP</code>
+                <span class="situation">Jump-in confirm</span>
+              </div>
+              <p>在上一条的最前面确认一个跳入。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">5MK</code>
+                <span class="situation">Hit / Block / Counter</span>
+              </div>
+              <p>站中脚：打防不动，打中接站轻脚、轻肩撞、下轻拳、站轻拳、重升龙；打到康接站中拳。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">5MK (Counter) &gt; SA1</code>
+                <span class="situation">Counter</span>
+              </div>
+              <p>站中脚打出康接一气（SA1）。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">2MP 确认</code>
+                <span class="situation">Hit-confirm</span>
+              </div>
+              <p>蹲中拳确认练习：打中接站轻拳，打康接站中拳。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">2LP (Counter) &gt; 2MP</code>
+                <span class="situation">Counter</span>
+              </div>
+              <p>蹲轻拳打康接蹲中拳。</p>
+            </div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">板边 loop 投</code>
+                <span class="situation">Corner</span>
+              </div>
+              <p>板边 loop 投时设置对面直跳或前跳，练习升龙对空。</p>
+              <div class="pressure"><span class="lbl">Pressure — </span>训练板边投与升龙二择，覆盖对手跳脱选项。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="panel" data-panel="c2">
+      <section>
+        <div class="sec-grid">
+          <div class="sec-head">
+            <h2 class="sec-cn"><span class="sec-num">i.</span>Combos</h2>
+            <div class="sec-en">routes &amp; confirms</div>
+          </div>
+          <div>
+            <div class="combo">
+              <div class="combo-head">
+                <code class="notation">5MP &gt; 2MP xx 236LP</code>
+                <span class="situation">Mid-range</span>
+                <span class="dmg">~2200 dmg</span>
+              </div>
+              <p>中距离起手连段示例，按角色实际指令改写。</p>
+              <div class="pressure"><span class="lbl">Pressure — </span>连段后保持距离，用弹幕或前走投接续。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="sec-grid">
+          <div class="sec-head">
+            <h2 class="sec-cn"><span class="sec-num">ii.</span>Pressure</h2>
+            <div class="sec-en">after the hit</div>
+          </div>
+          <div>
+            <p>以中距离控制为主，命中后推进到近身再进入二择。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="view-anti" style="display:none">
+    <section>
+      <div class="sec-grid">
+        <div class="sec-head">
+          <h2 class="sec-cn"><span class="sec-num">i.</span>Opponents</h2>
+          <div class="sec-en">annoying tools &amp; answers</div>
+        </div>
+        <div>
+          <div class="opp">
+            <h3>Opponent A</h3>
+            <div class="move">
+              <span class="mv-name">赖招名 (e.g. 236HP)</span>
+              <p class="counter"><span class="lbl">Answer — </span>描述该招的弱点、反制手段或回避方式。</p>
+            </div>
+            <div class="move">
+              <span class="mv-name">赖招名 2</span>
+              <p class="counter"><span class="lbl">Answer — </span>描述反制思路。</p>
+            </div>
+          </div>
+          <div class="opp">
+            <h3>Opponent B</h3>
+            <div class="move">
+              <span class="mv-name">赖招名</span>
+              <p class="counter"><span class="lbl">Answer — </span>描述反制思路。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="seal-sm">Z</div>
+    <div class="meta">&copy; 2026 Zijian Zhang &middot; SF6 Notebook</div>
+  </footer>
+</div>
+
+<button class="totop" id="totop" aria-label="Back to top" title="Back to top">&uarr;</button>
+<script>
+(function(){
+  var mine=document.getElementById('view-mine');
+  var anti=document.getElementById('view-anti');
+  document.querySelectorAll('.vtab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.vtab').forEach(function(x){x.classList.remove('active')});
+      t.classList.add('active');
+      var v=t.getAttribute('data-view');
+      mine.style.display=v==='mine'?'block':'none';
+      anti.style.display=v==='anti'?'block':'none';
+    });
+  });
+  document.querySelectorAll('.ctab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.ctab').forEach(function(x){x.classList.remove('active')});
+      t.classList.add('active');
+      var c=t.getAttribute('data-char');
+      document.querySelectorAll('.panel').forEach(function(p){
+        p.classList.toggle('active',p.getAttribute('data-panel')===c);
+      });
+    });
+  });
+  var b=document.getElementById('totop');
+  addEventListener('scroll',function(){b.classList.toggle('show',scrollY>360)},{passive:true});
+  b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>

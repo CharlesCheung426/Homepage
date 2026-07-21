@@ -1,0 +1,199 @@
+# Design System — Zijian Zhang Site
+
+This document is the **source of truth** for visual design across this site.  
+All new pages (including `sf6.html` and future subpages) **must** follow these rules. Reference implementation: [`index.html`](index.html).
+
+---
+
+## Design intent
+
+- Literary, quiet, editorial — not tech-dashboard, not neon gaming.
+- Warm paper + ink + vermillion seal accents.
+- Generous whitespace, soft hierarchy, bilingual serif tone (English primary).
+- Restraint over decoration: one accent color, few motion effects.
+
+---
+
+## Color palette
+
+Use CSS custom properties. Do not invent new brand colors without updating this file.
+
+| Token | Hex | Role |
+|-------|-----|------|
+| `--paper` | `#f6f1e7` | Page background |
+| `--paper-2` | `#efe8d9` | Optional secondary paper |
+| `--ink` | `#2a2521` | Primary text / titles |
+| `--ink-soft` | `#5b5249` | Body text |
+| `--ink-light` | `#8c8275` | Muted / meta / captions |
+| `--seal` | `#b5482a` | Accent (links, seals, markers) |
+| `--sage` | `#7c8a72` | Soft secondary accent (sparingly) |
+| `--rule` | `#e2d8c5` | Borders / rules |
+| `--rule-soft` | `#ece4d3` | Section dividers |
+
+### Background atmosphere
+
+- Body base: `--paper`.
+- Soft radial washes: faint vermillion top-left, faint sage bottom-right.
+- Optional fixed SVG noise overlay (`body::after`, ~0.4 opacity) for paper grain.
+- Prefer fixed attachment so the wash stays calm while scrolling.
+
+### Do / don’t
+
+- Do keep contrast calm; body text uses `--ink-soft`, not pure black.
+- Don’t use dark mode, neon accents, purple-indigo gradients, or heavy multi-layer shadows.
+- Don’t introduce Inter / Roboto / system UI stacks as primary type.
+
+---
+
+## Typography
+
+### Font stack
+
+Load from Google Fonts:
+
+```
+Cormorant Garamond (400–700, italic)
+Tangerine (400, 700)
+Petit Formal Script
+```
+
+| Token | Family | Use |
+|-------|--------|-----|
+| `--serif` / `--cn` | Cormorant Garamond | Body, nav, section titles, cards |
+| `--brush` | Tangerine | Hero / page titles, brand mark |
+| `--hand` | Petit Formal Script | Footer quotes (optional) |
+
+### Type rules
+
+- Body `line-height`: ~`1.95`.
+- Body weight: `300` for paragraphs; `500` for section titles / strong.
+- Brand / hero titles: Tangerine `700`, large clamp sizes (e.g. `clamp(3.4rem, 9vw, 6rem)`).
+- Italic Cormorant for subtitles, meta, section descriptors (`sec-en`), and soft labels.
+- Letter-spacing: slightly open on nav / section titles (`.08em`–`.15em`); tight on large display titles.
+
+### Copy tone
+
+- Prefer English for UI chrome and headings.
+- Soft literary voice: short, calm sentences; avoid hype, emoji clusters, and dashboard jargon.
+- Section titles: roman numeral + title + italic descriptor, e.g. `i. About` / `a brief introduction`.
+
+---
+
+## Layout
+
+### Container
+
+- Max width: **`980px`**.
+- Horizontal padding: **`40px`** desktop, **`22px`** below `760px`.
+- Centered `.wrap` with `position: relative; z-index: 1` above background effects.
+
+### Top bar
+
+- Centered brand: brush name + italic tagline (`letters · light`).
+- Centered nav links with wide letter-spacing; hover → `--seal`.
+
+### Hero / page header
+
+- Prefer **left–right composition** when there is imagery: text | media.
+- Hero photo ~`240px` wide, **4:5** framed rectangle (not tiny circle).
+- Offset text slightly toward center (`padding-left` ~`7%`); photo slightly inward (`margin-right` ~`5%`).
+- Vermillion **seal stamp** (rotated ~`-4deg`) above titles is a brand signature.
+
+### Sections
+
+- Top border: `1px solid var(--rule-soft)`.
+- Prefer **editorial two-column grid**:
+  - Left `~220px`: section head (numeral + title + italic descriptor)
+  - Right `1fr`: content
+- Stack to one column under `760px`.
+
+### Responsive breakpoint
+
+- Primary: **`760px`**.
+- Mobile: stack hero, center text/photo, single-column section grid and project cards.
+
+---
+
+## Components
+
+### Seal stamp
+
+- Square (~`42–46px`), radius `6px`, background `--seal`, text on paper color.
+- Slight rotation (`-3deg` to `-4deg`).
+- Use for brand identity (e.g. `Z`) and footer mark.
+
+### Cards
+
+- Border `1px solid var(--rule)`, radius **`4px`** (small, not pill-like).
+- Background `rgba(255,255,255,.35)`.
+- Hover: border → `--seal`, soft lift `translateY(-2px)` only.
+- Meta line: italic Cormorant, `--ink-light`.
+
+### Tags / pills
+
+- Prefer quiet text tags with a vermillion `·` / mark, not heavy filled chips.
+- Avoid rounded-full neon pills and icon rows.
+
+### Timeline
+
+- Thin vertical rule in `--rule`, vermillion dots.
+- Period labels: italic serif, muted.
+
+### Contact cells
+
+- Same soft card language as project cards.
+- Label italic muted; value in ink.
+
+### Links
+
+- Color `--seal`.
+- Underline appears on hover via bottom border (not loud default underline).
+- Always provide `:focus-visible` outline in `--seal`.
+
+### Back-to-top
+
+- Circular, paper fill, `--rule` border, `--seal` glyph.
+- Show after ~`360px` scroll; fade + slight rise.
+- Respect `prefers-reduced-motion`.
+
+### Motion
+
+- Optional scroll reveal: fade + `translateY(14px)`, ~`0.8s`, once.
+- Soft transitions only (color / border / opacity).
+- Disable lift/reveal under `prefers-reduced-motion: reduce`.
+
+---
+
+## Accessibility & SEO baseline
+
+- Skip link to `#main`.
+- Semantic landmarks (`nav`, `main`, `section`, `footer`).
+- Descriptive `title` / `meta description` / Open Graph image when relevant.
+- Sufficient contrast for ink-on-paper; don’t lighten `--ink-soft` further.
+- Prefer `lang="en"` unless a page is intentionally bilingual UI.
+
+---
+
+## Implementation checklist for new pages
+
+1. Copy CSS variables and font links from `index.html`.
+2. Reuse paper background washes + optional noise.
+3. Keep `.wrap` at 980px and the same spacing scale.
+4. Use seal + brush title for page identity.
+5. Prefer left/right section heads over pure vertical stacks.
+6. Match card / link / totop patterns.
+7. No dark themes, no Inter-first UI, no heavy dashboards.
+8. Keep content real — no “edit me” placeholders in shipped pages.
+
+---
+
+## File map
+
+| File | Role |
+|------|------|
+| `index.html` | Canonical design reference |
+| `sf6.html` | Subpage example following this system |
+| `photos/me.jpg` | Profile asset |
+| `README.md` | This design guide |
+
+When in doubt, open `index.html` and match it first — then update this README if the system intentionally evolves.

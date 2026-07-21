@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zijian Zhang — Homepage</title>
+<meta name="description" content="Zijian Zhang — USTC Mathematical Sciences. A quiet pursuit of mathematics and machines.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zijian Zhang — Homepage">
+<meta property="og:image" content="photos/me.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Tangerine:wght@400;700&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7; --paper-2:#efe8d9;
+  --ink:#2a2521; --ink-soft:#5b5249; --ink-light:#8c8275;
+  --seal:#b5482a; --sage:#7c8a72;
+  --rule:#e2d8c5; --rule-soft:#ece4d3;
+  --serif:'Cormorant Garamond',serif;
+  --cn:'Cormorant Garamond',serif;
+  --brush:'Tangerine',cursive;
+  --hand:'Petit Formal Script',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--cn);line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 20% 0%,rgba(181,72,42,.04),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 100%,rgba(124,138,114,.05),transparent 60%);
+  background-attachment:fixed;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+.skip{position:absolute;left:-9999px;top:0;background:var(--seal);color:#fff;padding:10px 16px;z-index:1000}
+.skip:focus{left:0}
+
+/* vertical accent */
+.vert{
+  position:fixed;left:34px;top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--cn);font-weight:400;font-size:.92rem;
+  color:var(--ink-light);letter-spacing:.5em;z-index:2;
+  opacity:.7;
+}
+.vert .dot{color:var(--seal)}
+
+/* top */
+.topbar{padding:42px 0 0;text-align:center}
+.brand-cn{font-family:var(--brush);font-weight:700;font-size:2rem;color:var(--ink);letter-spacing:.02em}
+.brand-en{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--ink-light);margin-top:2px;letter-spacing:.08em}
+.nav{margin:22px 0 0;display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+.nav a{font-family:var(--cn);font-size:.82rem;color:var(--ink-soft);text-decoration:none;letter-spacing:.15em;transition:color .3s}
+.nav a:hover{color:var(--seal)}
+.nav a:focus-visible{outline:1px solid var(--seal);outline-offset:4px}
+
+/* hero */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1fr 240px;gap:60px;align-items:center;position:relative}
+.hero-text{text-align:left;padding-left:7%}
+.seal{
+  display:inline-block;width:46px;height:46px;border-radius:6px;
+  background:var(--seal);color:#f6f1e7;font-family:var(--cn);font-weight:700;
+  font-size:1.1rem;line-height:46px;text-align:center;
+  transform:rotate(-4deg);margin-bottom:22px;letter-spacing:0;
+  box-shadow:0 2px 0 rgba(0,0,0,.06);
+}
+.hero h1{
+  font-family:var(--brush);font-weight:700;
+  font-size:clamp(3.4rem,9vw,6rem);line-height:.98;
+  color:var(--ink);margin:0 0 6px;letter-spacing:.02em;
+}
+.hero .en{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:1.45rem;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:24px;
+}
+.hero .role{font-family:var(--cn);font-size:.86rem;color:var(--ink-light);letter-spacing:.12em;margin-bottom:18px}
+.hero .role .sep{color:var(--seal);margin:0 8px}
+.hero .lede{font-family:var(--cn);font-size:1.05rem;color:var(--ink-soft);max-width:42ch;font-weight:300;margin:0}
+.hero-photo{width:100%;max-width:240px;justify-self:end;margin-right:5%}
+.hero-photo .frame{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--rule),0 14px 32px rgba(60,50,40,.14)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.1) contrast(.98)}
+.hero-photo .frame::after{content:"";position:absolute;inset:8px;border:1px solid rgba(246,241,231,.5);border-radius:6px;pointer-events:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap" id="main">
+  <div class="topbar">
+    <div class="brand-cn">Zijian Zhang</div>
+    <div class="brand-en">letters &middot; light</div>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#interests">Pursuits</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <section class="hero" id="hero">
+    <div class="hero-text reveal">
+      <div class="seal">Z</div>
+      <h1>Zijian Zhang</h1>
+      <div class="en">mathematics &middot; vision &middot; embodiment</div>
+      <div class="role">University of Science and Technology of China<span class="sep">&middot;</span>School of Mathematical Sciences<span class="sep">&middot;</span>Class of 2023</div>
+      <p class="lede">Seeking, between the rigor of mathematics and the frontier of intelligence, a quiet way of building.</p>
+    </div>
+    <div class="hero-photo reveal"><div class="frame"><img src="photos/me.jpg" alt="Portrait of Zijian Zhang" loading="lazy" width="240" height="300"></div></div>
+  </section>
+
+  <!-- SECTIONS -->
+  <style>
+    section{padding:54px 0;border-top:1px solid var(--rule-soft)}
+    .sec-grid{display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start}
+    .sec-head{margin-bottom:0}
+    .sec-cn{font-family:var(--cn);font-weight:500;font-size:1.5rem;color:var(--ink);letter-spacing:.12em;margin:0}
+    .sec-en{font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--ink-light);letter-spacing:.06em;margin-top:4px}
+    .sec-num{font-family:var(--serif);font-style:italic;color:var(--seal);font-size:.85rem;margin-right:8px}
+    p{margin:0 0 14px;color:var(--ink-soft);font-weight:300}
+    p strong{color:var(--ink);font-weight:500}
+    a{color:var(--seal);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+    a:hover{border-bottom-color:var(--seal)}
+    a:focus-visible{outline:1px solid var(--seal);outline-offset:3px}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.in{opacity:1;transform:none}
+    /* interests */
+    .pills{display:flex;flex-wrap:wrap;gap:14px}
+    .pill{font-family:var(--cn);font-size:.9rem;color:var(--ink);padding:6px 0;letter-spacing:.08em}
+    .pill .mark{color:var(--seal);margin-right:6px}
+    /* timeline */
+    .timeline{position:relative;padding-left:20px}
+    .timeline::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--rule)}
+    .timeline li{list-style:none;position:relative;margin-bottom:24px}
+    .timeline li::before{content:"";position:absolute;left:-19px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--seal)}
+    .tl-period{font-family:var(--serif);font-style:italic;font-size:.82rem;color:var(--ink-light);display:block;margin-bottom:2px}
+    /* skills */
+    .skill-group{margin-bottom:18px}
+    .skill-group h3{font-family:var(--cn);font-weight:500;font-size:.95rem;color:var(--ink);margin:0 0 8px;letter-spacing:.08em}
+    .skill-group h3 .en{font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--ink-light);margin-left:8px;font-weight:400}
+    .tags{display:flex;flex-wrap:wrap;gap:8px 14px}
+    .tag{font-family:var(--cn);font-size:.82rem;color:var(--ink-soft);font-weight:300}
+    .tag::before{content:"·";color:var(--seal);margin-right:6px}
+    /* projects */
+    .proj{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{border:1px solid var(--rule);border-radius:4px;padding:22px 24px;background:rgba(255,255,255,.35);transition:border-color .3s,transform .3s}
+    .card:hover{border-color:var(--seal);transform:translateY(-2px)}
+    .card h3{font-family:var(--cn);font-weight:500;font-size:1.1rem;color:var(--ink);margin:0 0 4px;letter-spacing:.04em}
+    .card .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--ink-light);margin-bottom:8px}
+    /* writing */
+    .writing li{list-style:none;margin-bottom:12px;padding-left:18px;position:relative}
+    .writing li::before{content:"—";position:absolute;left:0;color:var(--seal)}
+    .writing a{font-family:var(--cn);font-size:.98rem}
+    /* contact */
+    .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+    .c-item{padding:14px 18px;border:1px solid var(--rule);border-radius:4px;background:rgba(255,255,255,.3)}
+    .c-item .lbl{font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--ink-light);display:block;margin-bottom:3px}
+    .c-item .val{font-family:var(--cn);font-size:.92rem;color:var(--ink)}
+    /* to top */
+    .totop{position:fixed;bottom:26px;right:26px;width:42px;height:42px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--seal);font-size:1em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s,transform .4s,visibility .4s,border-color .3s;z-index:60;font-family:var(--serif)}
+    .totop.show{opacity:1;visibility:visible;transform:none}
+    .totop:hover{border-color:var(--seal)}
+    .totop:focus-visible{outline:1px solid var(--seal);outline-offset:3px}
+    footer{padding:40px 0 60px;text-align:center;border-top:1px solid var(--rule-soft)}
+    footer .seal-sm{display:inline-block;width:30px;height:30px;border-radius:4px;background:var(--seal);color:#f6f1e7;font-family:var(--cn);font-size:.8rem;line-height:30px;transform:rotate(-3deg);margin-bottom:14px}
+    footer .quote{font-family:var(--hand);font-size:1.5rem;color:var(--ink-soft);letter-spacing:.02em}
+    footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--ink-light);margin-top:10px}
+    @media (max-width:760px){
+      .vert{display:none}
+      .wrap{padding:0 22px}
+      .hero{grid-template-columns:1fr;gap:32px;padding:48px 0 32px}
+      .hero-text{text-align:center;padding-left:0}
+      .hero .lede{margin:0 auto}
+      .hero-photo{max-width:200px;margin:0 auto;justify-self:center}
+      .sec-grid{grid-template-columns:1fr;gap:16px}
+      .proj{grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{opacity:1;transform:none;transition:none}
+      .card:hover{transform:none}
+    }
+  </style>
+
+  <section id="about">
+    <div class="sec-grid">
+    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">i.</span>About</h2><div class="sec-en">a brief introduction</div></div>
+    <div class="reveal">
+      <p>Hello, I'm <strong>Zijian Zhang</strong>, an undergraduate at the <strong>School of Mathematical Sciences</strong>, University of Science and Technology of China (USTC), Class of 2023.</p>
+      <p>I wander between rigorous mathematics and frontier machine learning, drawn to problems that teach machines to perceive, reconstruct, and inhabit the world.</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="sec-grid">
+    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">ii.</span>Pursuits</h2><div class="sec-en">research interests</div></div>
+    <div class="reveal">
+      <p>Blending mathematical foundations with frontier technology:</p>
+      <div class="pills">
+        <span class="pill"><span class="mark">&#10052;</span>3D Reconstruction</span>
+        <span class="pill"><span class="mark">&#9680;</span>Digital Humans</span>
+        <span class="pill"><span class="mark">&#10022;</span>Embodied Intelligence</span>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-grid">
+    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">iii.</span>Education</h2><div class="sec-en">where I've studied</div></div>
+    <ul class="timeline reveal">
+      <li><span class="tl-period">2023 &mdash; Present</span><strong>University of Science and Technology of China</strong><p>School of Mathematical Sciences, B.S. in Mathematics.</p></li>
+    </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-grid">
+    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">iv.</span>Skills</h2><div class="sec-en">what I work with</div></div>
+    <div class="reveal">
+      <div class="skill-group"><h3>Mathematics <span class="en">foundations</span></h3><div class="tags"><span class="tag">Linear Algebra</span><span class="tag">Probability</span><span class="tag">Optimization</span></div></div>
+      <div class="skill-group"><h3>Machine Learning <span class="en">practice</span></h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">Deep Learning</span></div></div>
+      <div class="skill-group"><h3>Graphics &amp; Vision <span class="en">research</span></h3><div class="tags"><span class="tag">3D Reconstruction</span><span class="tag">NeRF / 3DGS</span></div></div>
+      <div class="skill-group"><h3>Tools <span class="en">daily</span></h3><div class="tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">Git</span><span class="tag">Linux</span></div></div>
+    </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-grid">
+    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">v.</span>Works</h2><div class="sec-en">things I've built</div></div>
+    <div class="proj reveal">
+      <div class="card"><h3>SF6 Notebook</h3><div class="meta">gaming &middot; street fighter 6</div><p>A personal notebook of combos, pressure, and anti-strategy for the characters I play &mdash; with recorded clips.</p><a href="sf6.html">open &rarr;</a></div>
+    </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-grid">
+    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">vi.</span>Contact</h2><div class="sec-en">reach me</div></div>
+    <div class="reveal">
+      <p>If you find my work interesting, or simply wish to talk, do write.</p>
+      <div class="contact">
+        <div class="c-item"><span class="lbl">Email</span><a class="val" href="mailto:philomath1729@mail.ustc.edu.cn">philomath1729@mail.ustc.edu.cn</a></div>
+        <div class="c-item"><span class="lbl">GitHub</span><a class="val" href="https://github.com/LiuBai3" target="_blank" rel="noopener">github.com/LiuBai3</a></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="seal-sm">Z</div>
+    <div class="quote">The clear wind and bright moon are beyond price.</div>
+    <div class="meta">&copy; 2026 Zijian Zhang &middot; crafted with care</div>
+  </footer>
+
+</div>
+
+<button class="totop" id="totop" aria-label="Back to top" title="Back to top">&uarr;</button>
+<script>
+(function(){
+  var r=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if(r){els.forEach(function(e){e.classList.add('in')});}
+  else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+    els.forEach(function(e){io.observe(e)});
+  } else {els.forEach(function(e){e.classList.add('in')});}
+  var b=document.getElementById('totop');if(b){
+    addEventListener('scroll',function(){b.classList.toggle('show',scrollY>360)},{passive:true});
+    b.addEventListener('click',function(){scrollTo({top:0,behavior:r?'auto':'smooth'})});
+  }
+})();
+</script>
+</body>
+</html>
