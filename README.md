@@ -126,14 +126,17 @@ The site uses motion as editorial punctuation, not spectacle.
 
 ### Signature effects
 
-- A staged masthead entrance: seal, brush title, supporting copy, then media.
+- A staged masthead entrance: an ink-bloom seal stamp, brush title, word-by-word supporting copy, then media.
+- Portraits develop from blurred monochrome/sepia into their final paper-toned treatment.
 - Thin vermillion scroll-progress line fixed at the top edge.
 - Section rules draw from left to right when entering the viewport.
-- Faint oversized Roman numerals sit behind editorial section headings.
+- Faint oversized Roman numerals sit behind editorial section headings and drift gently with scroll.
 - Content rises by roughly `22–24px` with a short opacity transition; stagger closely and animate once.
 - Portraits may use subtle pointer parallax on fine-pointer desktop devices.
 - Important links may use a very small magnetic offset; ordinary paragraph links remain still.
 - Tabbed pages use a short fade/slide transition and refresh ScrollTrigger after content changes.
+- Footers use a clipped handwritten signature reveal followed by an SVG flourish drawing.
+- Command or sequence notation may illuminate token-by-token when it first enters the viewport.
 
 ### Motion constraints
 
