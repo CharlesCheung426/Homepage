@@ -18,7 +18,7 @@
   --ink-light:#8c8275;--seal:#b5482a;--sage:#7c8a72;
   --rule:#e2d8c5;--rule-soft:#ece4d3;
   --serif:'Cormorant Garamond',serif;--brush:'Tangerine',cursive;
-  --hand:'Petit Formal Script',cursive;--thought:'Ma Shan Zheng','Petit Formal Script',cursive;
+  --hand:'Petit Formal Script',cursive;
   --turn-time:900ms;
 }
 *{box-sizing:border-box}
@@ -137,45 +137,48 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--seal);outline-offse
 .memory-photo img{display:block;width:100%;height:100%;object-fit:contain;filter:sepia(.06) contrast(.98)}
 .memory-photo:hover{z-index:10;transform:rotate(0deg) scale(1.02);box-shadow:0 13px 25px rgba(67,48,33,.2)}
 
-.reflection-slot{
-  position:absolute;z-index:6;display:flex;flex-direction:column;gap:2px;
-  width:min(28%,150px);pointer-events:auto;
-}
-.reflection{
-  min-height:22px;padding:2px 3px;color:var(--ink-soft);font-family:var(--thought);
-  font-size:.98rem;line-height:1.25;outline:none;border-bottom:1px solid transparent;
-  transition:border-color .25s,background .25s;white-space:pre-wrap;width:100%;
-  background:rgba(246,241,231,.72);backdrop-filter:blur(2px);
-}
-.reflection:hover{background:rgba(181,72,42,.08)}
-.reflection:focus{border-bottom-color:var(--seal);background:rgba(255,255,255,.55)}
-.reflection:empty::before{content:attr(data-placeholder);color:var(--ink-light);opacity:.7}
-.save-state{font-size:.58rem;font-style:italic;color:var(--sage);opacity:0;transition:opacity .25s;white-space:nowrap}
-.save-state.visible{opacity:1}
-
-/* 1 photo — fill the page, reflection in bottom margin */
-.memory-collage[data-count="1"] .memory-photo{left:50%;top:46%;width:94%;transform:translate(-50%,-50%) rotate(-.5deg)}
-.memory-collage[data-count="1"] .reflection-slot{left:50%;bottom:1%;width:min(56%,280px);transform:translateX(-50%);text-align:center}
+/* 1 photo */
+.memory-collage[data-count="1"] .memory-photo{left:50%;top:50%;width:94%;transform:translate(-50%,-50%) rotate(-.5deg)}
 .memory-collage[data-count="1"] .memory-photo:hover{transform:translate(-50%,-50%) rotate(0deg) scale(1.02)}
 
-/* 2 photos — side by side, large; reflections in outer bottom corners */
-.memory-collage[data-count="2"] .memory-photo[data-i="0"]{left:0;top:48%;width:56%;transform:translateY(-50%) rotate(-1.1deg);z-index:2}
-.memory-collage[data-count="2"] .memory-photo[data-i="1"]{right:0;top:52%;width:56%;transform:translateY(-50%) rotate(1deg);z-index:3}
-.memory-collage[data-count="2"] .reflection-slot[data-i="0"]{left:1%;bottom:2%;text-align:left;transform:rotate(-2deg)}
-.memory-collage[data-count="2"] .reflection-slot[data-i="1"]{right:1%;bottom:1%;text-align:right;transform:rotate(2deg)}
+/* 2 photos */
+.memory-collage[data-count="2"] .memory-photo[data-i="0"]{left:0;top:50%;width:56%;transform:translateY(-50%) rotate(-1.1deg);z-index:2}
+.memory-collage[data-count="2"] .memory-photo[data-i="1"]{right:0;top:50%;width:56%;transform:translateY(-50%) rotate(1deg);z-index:3}
 .memory-collage[data-count="2"] .memory-photo[data-i="0"]:hover{transform:translateY(-50%) rotate(0deg) scale(1.02)}
 .memory-collage[data-count="2"] .memory-photo[data-i="1"]:hover{transform:translateY(-50%) rotate(0deg) scale(1.02)}
 
-/* 3 photos — big left + stacked right; reflections tuck into leftover corners */
+/* 3 photos */
 .memory-collage[data-count="3"] .memory-photo[data-i="0"]{left:0;top:50%;width:62%;transform:translateY(-50%) rotate(-.9deg);z-index:2}
 .memory-collage[data-count="3"] .memory-photo[data-i="1"]{right:0;top:1%;width:46%;transform:rotate(1deg);z-index:3}
 .memory-collage[data-count="3"] .memory-photo[data-i="2"]{right:1%;bottom:1%;width:46%;transform:rotate(-.7deg);z-index:4}
-.memory-collage[data-count="3"] .reflection-slot[data-i="0"]{left:1%;bottom:2%;width:min(24%,130px);text-align:left;transform:rotate(-2deg)}
-.memory-collage[data-count="3"] .reflection-slot[data-i="1"]{right:1%;top:1%;width:min(26%,140px);text-align:right;transform:rotate(1.5deg)}
-.memory-collage[data-count="3"] .reflection-slot[data-i="2"]{right:2%;bottom:1%;width:min(26%,140px);text-align:right;transform:rotate(-1.5deg)}
 .memory-collage[data-count="3"] .memory-photo[data-i="0"]:hover{transform:translateY(-50%) rotate(0deg) scale(1.02)}
 .memory-collage[data-count="3"] .memory-photo[data-i="1"]:hover{transform:rotate(0deg) scale(1.02)}
 .memory-collage[data-count="3"] .memory-photo[data-i="2"]:hover{transform:rotate(0deg) scale(1.02)}
+
+.toc-page{
+  position:relative;height:100%;padding:18px 22px 16px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;margin:0;
+}
+.toc-page::before{
+  content:"";position:absolute;inset:14px;border:1px solid var(--rule);pointer-events:none;
+}
+.toc-head{text-align:center;padding-top:4px}
+.toc-kicker{font-style:italic;color:var(--ink-light);letter-spacing:.14em;font-size:.78rem}
+.toc-title{font-family:var(--brush);font-size:2.6rem;line-height:1;margin:4px 0 0;color:var(--ink)}
+.toc-list{
+  list-style:none;margin:0;padding:4px 8px 0;overflow:auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;align-content:start;
+}
+.toc-item{
+  appearance:none;width:100%;border:0;background:transparent;cursor:pointer;text-align:left;
+  padding:6px 4px;color:var(--ink-soft);font:italic .9rem var(--serif);
+  border-bottom:1px solid transparent;transition:color .2s,border-color .2s,background .2s;
+}
+.toc-item:hover{color:var(--seal);background:rgba(181,72,42,.04)}
+.toc-item.active{
+  color:var(--seal);border-bottom-color:rgba(181,72,42,.35);
+}
+.toc-item .place{display:block;line-height:1.15}
+.toc-item .when{display:block;font-size:.68rem;color:var(--ink-light);letter-spacing:.06em;margin-top:1px}
 
 .controls{
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
@@ -191,37 +194,6 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--seal);outline-offse
 .turn-button:disabled{opacity:.3;cursor:not-allowed}
 .folio{text-align:center;color:var(--ink-light);font-style:italic;min-width:86px}
 .hint{text-align:center;color:var(--ink-light);font-style:italic;font-size:.82rem;margin-top:7px}
-.contents{
-  max-width:820px;margin:0 auto 18px;padding:14px 4px 4px;
-  border-top:1px solid var(--rule-soft);
-}
-.contents-head{
-  display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;
-}
-.contents-title{font-family:var(--brush);font-size:1.85rem;line-height:1;color:var(--ink);margin:0}
-.contents-toggle{
-  appearance:none;border:0;background:transparent;color:var(--ink-soft);cursor:pointer;
-  font:italic .85rem var(--serif);padding:2px 0;letter-spacing:.04em;
-}
-.contents-toggle:hover{color:var(--seal)}
-.contents-list{
-  list-style:none;margin:0;padding:0;display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px;
-}
-.contents.collapsed .contents-list{display:none}
-.contents-item{
-  appearance:none;width:100%;border:0;background:transparent;cursor:pointer;text-align:left;
-  padding:7px 4px;color:var(--ink-soft);font:italic .92rem var(--serif);
-  border-bottom:1px solid transparent;transition:color .2s,border-color .2s,background .2s;
-}
-.contents-item:hover{color:var(--seal);background:rgba(181,72,42,.04)}
-.contents-item.active{
-  color:var(--seal);border-bottom-color:rgba(181,72,42,.35);
-  font-family:var(--thought);font-style:normal;font-size:1.02rem;
-}
-.contents-item .place{display:block;line-height:1.2}
-.contents-item .when{display:block;font-size:.72rem;color:var(--ink-light);letter-spacing:.08em;margin-top:2px;font-style:italic}
-.contents-item.active .when{color:rgba(181,72,42,.7)}
 .noscript-photo{max-width:680px;margin:20px auto;padding:18px;border:1px solid var(--rule);background:rgba(255,255,255,.35)}
 .noscript-photo img{display:block;width:100%;height:auto}
 .lightbox{
@@ -255,16 +227,15 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
   .album-heading h2{font-size:1.55rem}
   .album-meta{gap:6px;font-size:.65rem}
   .memory-photo{padding:2px}
-  .reflection-slot{width:min(36%,120px)}
   .memory-collage[data-count="2"] .memory-photo[data-i="0"],
   .memory-collage[data-count="2"] .memory-photo[data-i="1"]{width:58%}
   .memory-collage[data-count="3"] .memory-photo[data-i="0"]{width:64%}
   .memory-collage[data-count="3"] .memory-photo[data-i="1"],
   .memory-collage[data-count="3"] .memory-photo[data-i="2"]{width:48%}
-  .reflection{font-size:.86rem;min-height:20px}
-  .contents{max-width:520px;margin-bottom:12px}
-  .contents-list{grid-template-columns:1fr 1fr;gap:2px 10px}
-  .contents-item{padding:6px 2px;font-size:.84rem}
+  .toc-page{padding:12px 12px 10px}
+  .toc-title{font-size:2.1rem}
+  .toc-list{grid-template-columns:1fr;gap:1px;padding:2px 2px 0}
+  .toc-item{padding:5px 2px;font-size:.82rem}
   .controls{max-width:520px}
   .lightbox{padding:14px}
   .lightbox-close{top:8px;right:8px}
@@ -300,13 +271,6 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
   </header>
 
   <main class="journal" id="journal">
-    <nav class="contents" id="contents" aria-label="Album contents">
-      <div class="contents-head">
-        <h2 class="contents-title">Contents</h2>
-        <button class="contents-toggle" id="contentsToggle" type="button" aria-expanded="true">hide</button>
-      </div>
-      <ul class="contents-list" id="contentsList"></ul>
-    </nav>
     <div class="book-shell">
       <div class="book" id="book" aria-live="polite" aria-label="Life in Frames photo book"></div>
     </div>
@@ -315,7 +279,7 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
       <div class="folio" id="folio" aria-live="polite">cover</div>
       <button class="turn-button" id="nextPage" type="button" aria-label="Turn to the next page">next &rarr;</button>
     </div>
-    <p class="hint">Use Contents to jump by place. Click a photograph for the original; arrows or page edges turn the page.</p>
+    <p class="hint">Open the contents page to jump by place. Click a photograph for the original; arrows or page edges turn the page.</p>
     <noscript>
       <figure class="noscript-photo">
         <img src="photos/life/2025-10-4 南京/微信图片_20260730143314_95_3.jpg" alt="A photograph from the Nanjing album">
@@ -539,16 +503,12 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
   var prev=document.getElementById('prevPage');
   var next=document.getElementById('nextPage');
   var folio=document.getElementById('folio');
-  var contents=document.getElementById('contents');
-  var contentsList=document.getElementById('contentsList');
-  var contentsToggle=document.getElementById('contentsToggle');
   var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var turnTime=reduced?0:900;
   var current=0;
   var busy=false;
   var sheets=[];
   var albumStarts=[];
-  var reflectionKey='life-reflections-v2';
   var lightbox=document.getElementById('lightbox');
   var lightboxImage=document.getElementById('lightboxImage');
   var lightboxCaption=document.getElementById('lightboxCaption');
@@ -565,15 +525,6 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
     return '<div class="page-face '+(back?'page-back':'')+'">'+content+'</div>';
   }
 
-  function loadReflections(){
-    try{return JSON.parse(localStorage.getItem(reflectionKey))||{}}
-    catch(error){return {}}
-  }
-
-  function photoKey(album,photo){
-    return album.id+'::'+photo.file;
-  }
-
   function splitSpreads(photos){
     var remaining=photos.slice();
     var spreads=[];
@@ -587,19 +538,11 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
   }
 
   function albumPage(album,photos,spreadIndex,spreadCount){
-    var reflections=loadReflections();
     var photoMarkup=photos.map(function(photo,index){
-      var key=photoKey(album,photo);
-      var saved=reflections[key]||'';
       return '<figure class="memory-photo" data-i="'+index+'" tabindex="0" role="button" aria-label="View original: '+escapeHtml(photo.alt)+'" '+
           'data-src="'+escapeHtml(album.folder+photo.file)+'" data-caption="'+escapeHtml(album.title+' · '+album.date)+'" data-photo="'+index+'">'+
           '<img src="'+escapeHtml(album.folder+photo.file)+'" alt="'+escapeHtml(photo.alt)+'" loading="lazy" decoding="async" draggable="false">'+
-        '</figure>'+
-        '<div class="reflection-slot" data-i="'+index+'">'+
-          '<div class="reflection" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" '+
-            'data-photo-key="'+escapeHtml(key)+'" data-placeholder="'+escapeHtml(album.placeholder)+'">'+escapeHtml(saved)+'</div>'+
-          '<span class="save-state" aria-live="polite">saved</span>'+
-        '</div>';
+        '</figure>';
     }).join('');
     return '<section class="album-page" aria-label="'+escapeHtml(album.title)+' photo album">'+
       '<header class="album-heading"><h2>'+escapeHtml(album.title)+'</h2>'+
@@ -608,32 +551,16 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
       '<div class="memory-collage" data-count="'+photos.length+'">'+photoMarkup+'</div></section>';
   }
 
-  function bindReflections(){
-    book.querySelectorAll('.reflection-slot').forEach(function(slot){
-      ['pointerdown','pointerup','click'].forEach(function(type){
-        slot.addEventListener(type,function(event){event.stopPropagation()});
-      });
-    });
-    book.querySelectorAll('.reflection').forEach(function(editor){
-      var saveTimer=null;
-      editor.addEventListener('keydown',function(event){event.stopPropagation()});
-      editor.addEventListener('input',function(){
-        var value=editor.innerText.trim();
-        if(!value)editor.innerHTML='';
-        var reflections=loadReflections();
-        reflections[editor.dataset.photoKey]=value;
-        var state=editor.parentElement.querySelector('.save-state');
-        try{
-          localStorage.setItem(reflectionKey,JSON.stringify(reflections));
-          state.textContent='saved';
-        }catch(error){
-          state.textContent='could not save';
-        }
-        state.classList.add('visible');
-        clearTimeout(saveTimer);
-        saveTimer=setTimeout(function(){state.classList.remove('visible')},1100);
-      });
-    });
+  function contentsPageHtml(){
+    var items=albums.map(function(album,index){
+      return '<li><button class="toc-item" type="button" data-album-index="'+index+'" aria-label="Jump to '+escapeHtml(album.title)+', '+escapeHtml(album.date)+'">'+
+        '<span class="place">'+escapeHtml(album.title)+'</span>'+
+        '<span class="when">'+escapeHtml(album.date)+' · '+album.photos.length+' photos</span>'+
+        '</button></li>';
+    }).join('');
+    return '<section class="toc-page" aria-label="Table of contents">'+
+      '<header class="toc-head"><div class="toc-kicker">A VISUAL JOURNAL</div><h2 class="toc-title">Contents</h2></header>'+
+      '<ul class="toc-list">'+items+'</ul></section>';
   }
 
   function openPhoto(photo){
@@ -682,6 +609,17 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
     });
   }
 
+  function bindToc(){
+    book.querySelectorAll('.toc-item').forEach(function(button){
+      ['pointerdown','pointerup','click'].forEach(function(type){
+        button.addEventListener(type,function(event){
+          event.stopPropagation();
+          if(type==='click')goTo(albumStarts[Number(button.dataset.albumIndex)]);
+        });
+      });
+    });
+  }
+
   function buildBook(){
     var pages=[];
     var journalPage=0;
@@ -689,6 +627,10 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
     pages.push({
       type:'cover',
       html:'<div class="cover-page"><div><div class="cover-small">A VISUAL JOURNAL</div><div class="cover-title">Life in Frames</div><div class="cover-ornament">· ✦ ·</div><div class="cover-byline">Zijian Zhang</div></div></div>'
+    });
+    pages.push({
+      type:'contents',
+      html:contentsPageHtml()
     });
     albums.forEach(function(album,index){
       var spreads=splitSpreads(album.photos);
@@ -713,24 +655,9 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
         face(page.html,false)+face('<span class="back-mark">Z</span>',true)+'</article>';
     }).join('');
     sheets=Array.prototype.slice.call(book.querySelectorAll('.sheet'));
-    bindReflections();
     bindPhotoViewer();
-    buildContents();
+    bindToc();
     updateState();
-  }
-
-  function buildContents(){
-    contentsList.innerHTML=albums.map(function(album,index){
-      return '<li><button class="contents-item" type="button" data-album-index="'+index+'" aria-label="Jump to '+escapeHtml(album.title)+', '+escapeHtml(album.date)+'">'+
-        '<span class="place">'+escapeHtml(album.title)+'</span>'+
-        '<span class="when">'+escapeHtml(album.date)+' · '+album.photos.length+' photos</span>'+
-        '</button></li>';
-    }).join('');
-    contentsList.querySelectorAll('.contents-item').forEach(function(button){
-      button.addEventListener('click',function(){
-        goTo(albumStarts[Number(button.dataset.albumIndex)]);
-      });
-    });
   }
 
   function currentAlbumIndex(){
@@ -741,7 +668,7 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
 
   function updateContentsActive(){
     var active=currentAlbumIndex();
-    contentsList.querySelectorAll('.contents-item').forEach(function(button){
+    book.querySelectorAll('.toc-item').forEach(function(button){
       button.classList.toggle('active',Number(button.dataset.albumIndex)===active);
     });
   }
@@ -751,9 +678,10 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
     if(!sheet)return '';
     var type=sheet.dataset.type;
     if(type==='cover')return 'cover';
+    if(type==='contents')return 'contents';
     if(type==='end')return 'fin';
     var number=Number(sheet.dataset.journalPage);
-    var total=sheets.length-2;
+    var total=sheets.filter(function(item){return item.dataset.type==='album'}).length;
     return String(number).padStart(2,'0')+' / '+String(total).padStart(2,'0');
   }
 
@@ -826,11 +754,6 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
 
   prev.addEventListener('click',goPrevious);
   next.addEventListener('click',goNext);
-  contentsToggle.addEventListener('click',function(){
-    var collapsed=contents.classList.toggle('collapsed');
-    contentsToggle.textContent=collapsed?'show':'hide';
-    contentsToggle.setAttribute('aria-expanded',collapsed?'false':'true');
-  });
   lightboxClose.addEventListener('click',closePhoto);
   lightbox.addEventListener('click',function(event){
     if(event.target===lightbox||event.target.classList.contains('lightbox-figure'))closePhoto();
@@ -840,18 +763,25 @@ footer{text-align:center;border-top:1px solid var(--rule-soft);padding:40px 0 0}
       if(event.key==='Escape')closePhoto();
       return;
     }
-    if(event.target.closest&&event.target.closest('.reflection'))return;
     if(event.key==='ArrowRight')goNext();
     if(event.key==='ArrowLeft')goPrevious();
   });
 
   var pointerStart=null;
   book.addEventListener('pointerdown',function(event){
+    if(event.target.closest&&event.target.closest('.toc-item,.memory-photo')){
+      pointerStart=null;
+      return;
+    }
     pointerStart={x:event.clientX,y:event.clientY};
     if(book.setPointerCapture)book.setPointerCapture(event.pointerId);
   });
   book.addEventListener('pointerup',function(event){
     if(!pointerStart)return;
+    if(event.target.closest&&event.target.closest('.toc-item,.memory-photo')){
+      pointerStart=null;
+      return;
+    }
     var dx=event.clientX-pointerStart.x;
     var dy=event.clientY-pointerStart.y;
     if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){dx<0?goNext():goPrevious();}

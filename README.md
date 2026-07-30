@@ -159,11 +159,10 @@ The site uses motion as editorial punctuation, not spectacle.
 - Images retain their original proportions. Clicking or pressing Enter on a photograph opens the uncropped original in a full-screen viewer; Escape closes it.
 - Moving forward or backward rotates the current sheet around its left edge, revealing the next album beneath it.
 - Navigation supports buttons, left/right arrow keys, swipe gestures, and clicking the page edges.
-- A Contents list above the book jumps directly to any album by place and date.
+- A Contents sheet sits right after the cover and jumps directly to any album by place and date.
 - Reduced-motion mode keeps the same navigation but makes the page change effectively immediate.
-- Every photograph has its own reflection field in `Ma Shan Zheng`, floated into leftover corners around the photographs rather than shrinking the image. Entries auto-save per photograph with `localStorage`.
 - Add each future folder under `photos/life/`, then add one matching object with its folder path, title, date, and image list to the `albums` array near the bottom of `life.html`.
-- Every photograph must have meaningful alt text. Keep album titles and reflections concise and personal.
+- Every photograph must have meaningful alt text. Keep album titles concise and personal.
 
 ---
 
