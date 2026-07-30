@@ -34,6 +34,11 @@ body::after{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
+.scroll-progress{
+  position:fixed;top:0;left:0;width:100%;height:2px;z-index:1000;
+  background:var(--seal);transform:scaleX(0);transform-origin:left center;
+  pointer-events:none;
+}
 .wrap{max-width:980px;margin:0 auto;padding:0 40px 60px;position:relative;z-index:1}
 .skip{position:absolute;left:-9999px;top:0;background:var(--seal);color:#fff;padding:10px 16px;z-index:1000}
 .skip:focus{left:0}
@@ -91,8 +96,18 @@ a:focus-visible{outline:1px solid var(--seal);outline-offset:3px}
 .panel.active{display:block}
 
 /* sections */
-section{padding:42px 0;border-top:1px solid var(--rule-soft)}
-.sec-grid{display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start}
+section{padding:42px 0;border-top:0;position:relative}
+.sec-grid{display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start;position:relative}
+.sec-grid::before{
+  content:"";position:absolute;top:-42px;left:0;width:100%;height:1px;
+  background:var(--rule-soft);transform:scaleX(var(--line-scale,1));transform-origin:left center;
+}
+.sec-head{position:relative;isolation:isolate}
+.sec-head::after{
+  content:attr(data-roman);position:absolute;z-index:-1;left:-.18em;top:-.68em;
+  font-family:var(--serif);font-style:italic;font-size:5.5rem;line-height:1;
+  color:rgba(181,72,42,.055);pointer-events:none;
+}
 .sec-cn{font-family:var(--cn);font-weight:500;font-size:1.5rem;color:var(--ink);letter-spacing:.12em;margin:0}
 .sec-en{font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--ink-light);letter-spacing:.06em;margin-top:4px}
 .sec-num{font-family:var(--serif);font-style:italic;color:var(--seal);font-size:.85rem;margin-right:8px}
@@ -102,7 +117,7 @@ p{margin:0 0 14px;color:var(--ink-soft);font-weight:300}
 .combo,.opp{
   border:1px solid var(--rule);border-radius:4px;padding:20px 22px;
   margin-bottom:16px;background:rgba(255,255,255,.35);
-  transition:border-color .3s,transform .3s;
+  transition:border-color .3s,transform .3s;transform-style:preserve-3d;
 }
 .combo:hover,.opp:hover{border-color:var(--seal);transform:translateY(-2px)}
 .combo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -157,6 +172,7 @@ footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:v
 }
 @media (prefers-reduced-motion:reduce){
   .combo:hover,.opp:hover{transform:none}
+  .scroll-progress{display:none}
 }
 </style>
 </head>
@@ -194,7 +210,7 @@ footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:v
     <div class="panel active" data-panel="c1">
       <section>
         <div class="sec-grid">
-          <div class="sec-head">
+          <div class="sec-head" data-roman="I">
             <h2 class="sec-cn"><span class="sec-num">i.</span>训练笔记</h2>
             <div class="sec-en">training drills</div>
           </div>
@@ -293,7 +309,7 @@ footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:v
     <div class="panel" data-panel="c2">
       <section>
         <div class="sec-grid">
-          <div class="sec-head">
+          <div class="sec-head" data-roman="I">
             <h2 class="sec-cn"><span class="sec-num">i.</span>Combos</h2>
             <div class="sec-en">routes &amp; confirms</div>
           </div>
@@ -312,7 +328,7 @@ footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:v
       </section>
       <section>
         <div class="sec-grid">
-          <div class="sec-head">
+          <div class="sec-head" data-roman="II">
             <h2 class="sec-cn"><span class="sec-num">ii.</span>Pressure</h2>
             <div class="sec-en">after the hit</div>
           </div>
@@ -327,7 +343,7 @@ footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:v
   <main id="view-anti" style="display:none">
     <section>
       <div class="sec-grid">
-        <div class="sec-head">
+        <div class="sec-head" data-roman="I">
           <h2 class="sec-cn"><span class="sec-num">i.</span>Opponents</h2>
           <div class="sec-en">特瑞对其他角色的对策</div>
         </div>
@@ -350,18 +366,75 @@ footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:v
   </footer>
 </div>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <button class="totop" id="totop" aria-label="Back to top" title="Back to top">&uarr;</button>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 <script>
 (function(){
   var mine=document.getElementById('view-mine');
   var anti=document.getElementById('view-anti');
+  var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var hasMotion=!reduced&&window.gsap&&window.ScrollTrigger;
+  var lenis=null;
+
+  if(hasMotion){
+    gsap.registerPlugin(ScrollTrigger);
+    if(window.Lenis){
+      lenis=new Lenis({duration:1.05,smoothWheel:true,wheelMultiplier:.9});
+      lenis.on('scroll',ScrollTrigger.update);
+      gsap.ticker.add(function(time){lenis.raf(time*1000)});
+      gsap.ticker.lagSmoothing(0);
+    }
+    var intro=gsap.timeline({defaults:{ease:'power3.out'}});
+    intro.from('.topbar > *',{y:-14,opacity:0,duration:.7,stagger:.1})
+         .from('.page-head .seal',{scale:.5,rotation:-18,opacity:0,duration:.6},'-=.25')
+         .from('.page-head h1',{y:28,opacity:0,duration:.9},'-=.35')
+         .from('.page-head .en, .page-head .lede, .views',{y:14,opacity:0,duration:.6,stagger:.1},'-=.5')
+         .from('.chartabs',{y:14,opacity:0,duration:.55},'-=.2');
+    gsap.to('#scrollProgress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
+  }
+
+  function animateVisible(root){
+    if(!hasMotion||!root)return;
+    var grids=root.querySelectorAll('.sec-grid');
+    grids.forEach(function(grid){
+      if(grid.dataset.motionBound)return;
+      grid.dataset.motionBound='true';
+      gsap.fromTo(grid,{'--line-scale':0},{'--line-scale':1,duration:.9,ease:'power2.out',
+        scrollTrigger:{trigger:grid,start:'top 88%',once:true}});
+    });
+    root.querySelectorAll('.sec-head, .combo, .opp').forEach(function(item){
+      if(item.dataset.motionBound)return;
+      item.dataset.motionBound='true';
+      gsap.fromTo(item,{y:22,opacity:0},{y:0,opacity:1,duration:.7,ease:'power2.out',
+        clearProps:'transform,opacity',scrollTrigger:{trigger:item,start:'top 91%',once:true}});
+    });
+    requestAnimationFrame(function(){ScrollTrigger.refresh()});
+  }
+
+  function switchView(next,previous){
+    if(next===previous)return;
+    if(!hasMotion){
+      previous.style.display='none';next.style.display='block';return;
+    }
+    gsap.to(previous,{opacity:0,y:-10,duration:.22,onComplete:function(){
+      previous.style.display='none';
+      gsap.set(previous,{clearProps:'opacity,transform'});
+      next.style.display='block';
+      gsap.fromTo(next,{opacity:0,y:14},{opacity:1,y:0,duration:.4,ease:'power2.out',
+        onComplete:function(){gsap.set(next,{clearProps:'opacity,transform'});animateVisible(next)}});
+    }});
+  }
+
   document.querySelectorAll('.vtab').forEach(function(t){
     t.addEventListener('click',function(){
+      if(t.classList.contains('active'))return;
       document.querySelectorAll('.vtab').forEach(function(x){x.classList.remove('active')});
       t.classList.add('active');
       var v=t.getAttribute('data-view');
-      mine.style.display=v==='mine'?'block':'none';
-      anti.style.display=v==='anti'?'block':'none';
+      switchView(v==='mine'?mine:anti,v==='mine'?anti:mine);
     });
   });
   document.querySelectorAll('.ctab').forEach(function(t){
@@ -369,14 +442,26 @@ footer .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:v
       document.querySelectorAll('.ctab').forEach(function(x){x.classList.remove('active')});
       t.classList.add('active');
       var c=t.getAttribute('data-char');
-      document.querySelectorAll('.panel').forEach(function(p){
-        p.classList.toggle('active',p.getAttribute('data-panel')===c);
-      });
+      var current=document.querySelector('.panel.active');
+      var next=document.querySelector('.panel[data-panel="'+c+'"]');
+      if(!next||next===current)return;
+      if(!hasMotion){
+        current.classList.remove('active');next.classList.add('active');return;
+      }
+      gsap.to(current,{opacity:0,y:-8,duration:.2,onComplete:function(){
+        current.classList.remove('active');gsap.set(current,{clearProps:'opacity,transform'});
+        next.classList.add('active');
+        gsap.fromTo(next,{opacity:0,y:12},{opacity:1,y:0,duration:.38,ease:'power2.out',
+          onComplete:function(){gsap.set(next,{clearProps:'opacity,transform'});animateVisible(next)}});
+      }});
     });
   });
+  animateVisible(document.querySelector('.panel.active'));
   var b=document.getElementById('totop');
   addEventListener('scroll',function(){b.classList.toggle('show',scrollY>360)},{passive:true});
-  b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+  b.addEventListener('click',function(){
+    if(lenis){lenis.scrollTo(0)}else{scrollTo({top:0,behavior:reduced?'auto':'smooth'})}
+  });
 })();
 </script>
 </body>

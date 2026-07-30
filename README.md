@@ -114,6 +114,37 @@ Petit Formal Script
 
 ---
 
+## Motion system
+
+The site uses motion as editorial punctuation, not spectacle.
+
+### Runtime
+
+- **GSAP 3 + ScrollTrigger** for staged entrances, section reveals, progress indicators, and tab transitions.
+- **Lenis** for restrained smooth scrolling, synchronized with ScrollTrigger through GSAP's ticker.
+- Load both from jsDelivr in each self-contained page; all content must remain visible and usable if the CDN scripts fail.
+
+### Signature effects
+
+- A staged masthead entrance: seal, brush title, supporting copy, then media.
+- Thin vermillion scroll-progress line fixed at the top edge.
+- Section rules draw from left to right when entering the viewport.
+- Faint oversized Roman numerals sit behind editorial section headings.
+- Content rises by roughly `22–24px` with a short opacity transition; stagger closely and animate once.
+- Portraits may use subtle pointer parallax on fine-pointer desktop devices.
+- Important links may use a very small magnetic offset; ordinary paragraph links remain still.
+- Tabbed pages use a short fade/slide transition and refresh ScrollTrigger after content changes.
+
+### Motion constraints
+
+- Never hide content in the base CSS. GSAP applies initial states only after the library is confirmed available.
+- Do not use WebGL, continuous marquees, loading counters, dramatic page wipes, or exaggerated 3D rotation.
+- Keep motion durations around `0.2–1.15s`; prefer `power2.out` / `power3.out`.
+- Disable Lenis, parallax, magnetic motion, progress animation, and elaborate reveals when `prefers-reduced-motion: reduce`.
+- Disable pointer-reactive effects on touch/coarse-pointer devices.
+
+---
+
 ## Components
 
 ### Seal stamp
@@ -158,9 +189,8 @@ Petit Formal Script
 
 ### Motion
 
-- Optional scroll reveal: fade + `translateY(14px)`, ~`0.8s`, once.
-- Soft transitions only (color / border / opacity).
-- Disable lift/reveal under `prefers-reduced-motion: reduce`.
+- Follow the shared motion system above rather than adding one-off effects.
+- Soft CSS transitions remain appropriate for color, border, and hover-state changes.
 
 ---
 
@@ -182,8 +212,9 @@ Petit Formal Script
 4. Use seal + brush title for page identity.
 5. Prefer left/right section heads over pure vertical stacks.
 6. Match card / link / totop patterns.
-7. No dark themes, no Inter-first UI, no heavy dashboards.
-8. Keep content real — no “edit me” placeholders in shipped pages.
+7. Reuse the GSAP/ScrollTrigger + Lenis foundation and its failure/reduced-motion fallbacks.
+8. No dark themes, no Inter-first UI, no heavy dashboards.
+9. Keep content real — no “edit me” placeholders in shipped pages.
 
 ---
 

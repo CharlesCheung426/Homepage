@@ -37,6 +37,11 @@ body::after{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
+.scroll-progress{
+  position:fixed;top:0;left:0;width:100%;height:2px;z-index:1000;
+  background:var(--seal);transform:scaleX(0);transform-origin:left center;
+  pointer-events:none;
+}
 .wrap{max-width:980px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
 .skip{position:absolute;left:-9999px;top:0;background:var(--seal);color:#fff;padding:10px 16px;z-index:1000}
 .skip:focus{left:0}
@@ -83,8 +88,8 @@ body::after{
 .hero .role .sep{color:var(--seal);margin:0 8px}
 .hero .lede{font-family:var(--cn);font-size:1.05rem;color:var(--ink-soft);max-width:42ch;font-weight:300;margin:0}
 .hero-photo{width:100%;max-width:240px;justify-self:end;margin-right:5%}
-.hero-photo .frame{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--rule),0 14px 32px rgba(60,50,40,.14)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.1) contrast(.98)}
+.hero-photo .frame{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--rule),0 14px 32px rgba(60,50,40,.14);will-change:transform}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.1) contrast(.98);transform:scale(1.04);will-change:transform}
 .hero-photo .frame::after{content:"";position:absolute;inset:8px;border:1px solid rgba(246,241,231,.5);border-radius:6px;pointer-events:none}
 </style>
 </head>
@@ -118,9 +123,19 @@ body::after{
 
   <!-- SECTIONS -->
   <style>
-    section{padding:54px 0;border-top:1px solid var(--rule-soft)}
-    .sec-grid{display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start}
-    .sec-head{margin-bottom:0}
+    section{padding:54px 0;border-top:0;position:relative}
+    .sec-grid{display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start;position:relative}
+    .sec-grid::before{
+      content:"";position:absolute;top:-54px;left:0;width:100%;height:1px;
+      background:var(--rule-soft);transform-origin:left center;
+      transform:scaleX(var(--line-scale,1));
+    }
+    .sec-head{margin-bottom:0;position:relative;isolation:isolate}
+    .sec-head::after{
+      content:attr(data-roman);position:absolute;z-index:-1;left:-.18em;top:-.72em;
+      font-family:var(--serif);font-style:italic;font-size:6rem;line-height:1;
+      color:rgba(181,72,42,.055);letter-spacing:-.08em;pointer-events:none;
+    }
     .sec-cn{font-family:var(--cn);font-weight:500;font-size:1.5rem;color:var(--ink);letter-spacing:.12em;margin:0}
     .sec-en{font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--ink-light);letter-spacing:.06em;margin-top:4px}
     .sec-num{font-family:var(--serif);font-style:italic;color:var(--seal);font-size:.85rem;margin-right:8px}
@@ -129,8 +144,7 @@ body::after{
     a{color:var(--seal);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
     a:hover{border-bottom-color:var(--seal)}
     a:focus-visible{outline:1px solid var(--seal);outline-offset:3px}
-    .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
-    .reveal.in{opacity:1;transform:none}
+    .reveal{opacity:1;transform:none}
     /* interests */
     .pills{display:flex;flex-wrap:wrap;gap:14px}
     .pill{font-family:var(--cn);font-size:.9rem;color:var(--ink);padding:6px 0;letter-spacing:.08em}
@@ -138,6 +152,7 @@ body::after{
     /* timeline */
     .timeline{position:relative;padding-left:20px}
     .timeline::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--rule)}
+    .timeline::after{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--seal);transform:scaleY(var(--timeline-progress,0));transform-origin:top}
     .timeline li{list-style:none;position:relative;margin-bottom:24px}
     .timeline li::before{content:"";position:absolute;left:-19px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--seal)}
     .tl-period{font-family:var(--serif);font-style:italic;font-size:.82rem;color:var(--ink-light);display:block;margin-bottom:2px}
@@ -150,7 +165,7 @@ body::after{
     .tag::before{content:"·";color:var(--seal);margin-right:6px}
     /* projects */
     .proj{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .card{border:1px solid var(--rule);border-radius:4px;padding:22px 24px;background:rgba(255,255,255,.35);transition:border-color .3s,transform .3s}
+    .card{border:1px solid var(--rule);border-radius:4px;padding:22px 24px;background:rgba(255,255,255,.35);transition:border-color .3s,transform .3s;transform-style:preserve-3d}
     .card:hover{border-color:var(--seal);transform:translateY(-2px)}
     .card h3{font-family:var(--cn);font-weight:500;font-size:1.1rem;color:var(--ink);margin:0 0 4px;letter-spacing:.04em}
     .card .meta{font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--ink-light);margin-bottom:8px}
@@ -184,14 +199,14 @@ body::after{
     }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
-      .reveal{opacity:1;transform:none;transition:none}
       .card:hover{transform:none}
+      .scroll-progress{display:none}
     }
   </style>
 
   <section id="about">
     <div class="sec-grid">
-    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">i.</span>About</h2><div class="sec-en">a brief introduction</div></div>
+    <div class="sec-head reveal" data-roman="I"><h2 class="sec-cn"><span class="sec-num">i.</span>About</h2><div class="sec-en">a brief introduction</div></div>
     <div class="reveal">
       <p>Hello, I'm <strong>Zijian Zhang</strong>, an undergraduate at the <strong>School of Mathematical Sciences</strong>, University of Science and Technology of China (USTC), Class of 2023.</p>
       <p>I wander between rigorous mathematics and frontier machine learning, drawn to problems that teach machines to perceive, reconstruct, and inhabit the world.</p>
@@ -201,7 +216,7 @@ body::after{
 
   <section id="interests">
     <div class="sec-grid">
-    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">ii.</span>Pursuits</h2><div class="sec-en">research interests</div></div>
+    <div class="sec-head reveal" data-roman="II"><h2 class="sec-cn"><span class="sec-num">ii.</span>Pursuits</h2><div class="sec-en">research interests</div></div>
     <div class="reveal">
       <p>Blending mathematical foundations with frontier technology:</p>
       <div class="pills">
@@ -215,7 +230,7 @@ body::after{
 
   <section id="education">
     <div class="sec-grid">
-    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">iii.</span>Education</h2><div class="sec-en">where I've studied</div></div>
+    <div class="sec-head reveal" data-roman="III"><h2 class="sec-cn"><span class="sec-num">iii.</span>Education</h2><div class="sec-en">where I've studied</div></div>
     <ul class="timeline reveal">
       <li><span class="tl-period">2023 &mdash; Present</span><strong>University of Science and Technology of China</strong><p>School of Mathematical Sciences, B.S. in Mathematics.</p></li>
     </ul>
@@ -224,7 +239,7 @@ body::after{
 
   <section id="skills">
     <div class="sec-grid">
-    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">iv.</span>Skills</h2><div class="sec-en">what I work with</div></div>
+    <div class="sec-head reveal" data-roman="IV"><h2 class="sec-cn"><span class="sec-num">iv.</span>Skills</h2><div class="sec-en">what I work with</div></div>
     <div class="reveal">
       <div class="skill-group"><h3>Mathematics <span class="en">foundations</span></h3><div class="tags"><span class="tag">Linear Algebra</span><span class="tag">Probability</span><span class="tag">Optimization</span></div></div>
       <div class="skill-group"><h3>Machine Learning <span class="en">practice</span></h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">Deep Learning</span></div></div>
@@ -236,16 +251,16 @@ body::after{
 
   <section id="projects">
     <div class="sec-grid">
-    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">v.</span>Works</h2><div class="sec-en">things I've built</div></div>
+    <div class="sec-head reveal" data-roman="V"><h2 class="sec-cn"><span class="sec-num">v.</span>Works</h2><div class="sec-en">things I've built</div></div>
     <div class="proj reveal">
-      <div class="card"><h3>SF6 Notebook</h3><div class="meta">gaming &middot; street fighter 6</div><p>A personal notebook of combos, pressure, and anti-strategy for the characters I play &mdash; with recorded clips.</p><a href="sf6.html">open &rarr;</a></div>
+      <div class="card"><h3>SF6 Notebook</h3><div class="meta">gaming &middot; street fighter 6</div><p>A personal notebook of training drills, pressure, and anti-strategy for the characters I play.</p><a href="sf6.html">open &rarr;</a></div>
     </div>
     </div>
   </section>
 
   <section id="contact">
     <div class="sec-grid">
-    <div class="sec-head reveal"><h2 class="sec-cn"><span class="sec-num">vi.</span>Contact</h2><div class="sec-en">reach me</div></div>
+    <div class="sec-head reveal" data-roman="VI"><h2 class="sec-cn"><span class="sec-num">vi.</span>Contact</h2><div class="sec-en">reach me</div></div>
     <div class="reveal">
       <p>If you find my work interesting, or simply wish to talk, do write.</p>
       <div class="contact">
@@ -264,19 +279,76 @@ body::after{
 
 </div>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <button class="totop" id="totop" aria-label="Back to top" title="Back to top">&uarr;</button>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 <script>
 (function(){
   var r=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var els=document.querySelectorAll('.reveal');
-  if(r){els.forEach(function(e){e.classList.add('in')});}
-  else if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
-    els.forEach(function(e){io.observe(e)});
-  } else {els.forEach(function(e){e.classList.add('in')});}
+  var hasMotion=!r&&window.gsap&&window.ScrollTrigger;
+  var lenis=null;
+  if(hasMotion){
+    gsap.registerPlugin(ScrollTrigger);
+    if(window.Lenis){
+      lenis=new Lenis({duration:1.05,smoothWheel:true,wheelMultiplier:.9});
+      lenis.on('scroll',ScrollTrigger.update);
+      gsap.ticker.add(function(time){lenis.raf(time*1000)});
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    gsap.from('.topbar > *',{y:-14,opacity:0,duration:.75,stagger:.12,ease:'power2.out'});
+    var hero=gsap.timeline({defaults:{ease:'power3.out'}});
+    hero.from('.hero .seal',{scale:.5,rotation:-18,opacity:0,duration:.65})
+        .from('.hero h1',{y:34,opacity:0,duration:1},'-=.35')
+        .from('.hero .en, .hero .role, .hero .lede',{y:18,opacity:0,duration:.7,stagger:.1},'-=.55')
+        .fromTo('.hero-photo',{clipPath:'inset(100% 0 0 0)',y:24},
+          {clipPath:'inset(0% 0 0 0)',y:0,duration:1.15},'-=.75');
+
+    gsap.utils.toArray('section:not(.hero)').forEach(function(section){
+      var items=section.querySelectorAll('.reveal, .skill-group, .card, .c-item, .timeline li');
+      gsap.from(items,{scrollTrigger:{trigger:section,start:'top 78%',once:true},y:24,opacity:0,duration:.8,stagger:.09,ease:'power2.out'});
+    });
+    gsap.utils.toArray('.sec-grid').forEach(function(grid){
+      gsap.fromTo(grid,{ '--line-scale':0 },{'--line-scale':1,duration:1.1,ease:'power2.out',
+        scrollTrigger:{trigger:grid,start:'top 84%',once:true}});
+    });
+    var timeline=document.querySelector('.timeline');
+    if(timeline){
+      gsap.to(timeline,{scrollTrigger:{trigger:timeline,start:'top 75%',end:'bottom 55%',scrub:true},
+        '--timeline-progress':1});
+    }
+    gsap.to('#scrollProgress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
+
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var frame=document.querySelector('.hero-photo .frame');
+      var image=document.querySelector('.hero-photo img');
+      if(frame&&image){
+        var rx=gsap.quickTo(frame,'rotationX',{duration:.55,ease:'power3.out'});
+        var ry=gsap.quickTo(frame,'rotationY',{duration:.55,ease:'power3.out'});
+        var ix=gsap.quickTo(image,'xPercent',{duration:.7,ease:'power3.out'});
+        var iy=gsap.quickTo(image,'yPercent',{duration:.7,ease:'power3.out'});
+        frame.addEventListener('pointermove',function(e){
+          var b=frame.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+          rx(-y*5);ry(x*7);ix(-x*2);iy(-y*2);
+        });
+        frame.addEventListener('pointerleave',function(){rx(0);ry(0);ix(0);iy(0)});
+      }
+      document.querySelectorAll('.nav a, .card a, .contact a').forEach(function(link){
+        link.addEventListener('pointermove',function(e){
+          var b=link.getBoundingClientRect();
+          gsap.to(link,{x:(e.clientX-b.left-b.width/2)*.08,y:(e.clientY-b.top-b.height/2)*.12,duration:.25});
+        });
+        link.addEventListener('pointerleave',function(){gsap.to(link,{x:0,y:0,duration:.4,ease:'power3.out'})});
+      });
+    }
+  }
   var b=document.getElementById('totop');if(b){
     addEventListener('scroll',function(){b.classList.toggle('show',scrollY>360)},{passive:true});
-    b.addEventListener('click',function(){scrollTo({top:0,behavior:r?'auto':'smooth'})});
+    b.addEventListener('click',function(){
+      if(lenis){lenis.scrollTo(0)}else{scrollTo({top:0,behavior:r?'auto':'smooth'})}
+    });
   }
 })();
 </script>
