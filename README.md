@@ -148,6 +148,25 @@ The site uses motion as editorial punctuation, not spectacle.
 
 ---
 
+## Photo journal
+
+[`life.html`](life.html) is the reference for visual-journal and photography pages.
+
+- It keeps the same paper, ink, seal, typography, masthead, signature, and motion language as the homepage.
+- Each folder under `photos/life/` is treated as one album and may continue across several sheets.
+- Each sheet contains at most three photographs. The album location and date repeat on every sheet so the grouping stays clear without crowding the page.
+- Album sheets use an uneven scrapbook collage with small rotations, gentle overlaps, paper borders, and tape details rather than a rigid thumbnail grid.
+- Images retain their original proportions. Clicking or pressing Enter on a photograph opens the uncropped original in a full-screen viewer; Escape closes it.
+- Moving forward or backward rotates the current sheet around its left edge, revealing the next album beneath it.
+- Navigation supports buttons, left/right arrow keys, swipe gestures, and clicking the page edges.
+- A Contents list above the book jumps directly to any album by place and date.
+- Reduced-motion mode keeps the same navigation but makes the page change effectively immediate.
+- Every photograph has its own reflection field in `Ma Shan Zheng`, floated into leftover corners around the photographs rather than shrinking the image. Entries auto-save per photograph with `localStorage`.
+- Add each future folder under `photos/life/`, then add one matching object with its folder path, title, date, and image list to the `albums` array near the bottom of `life.html`.
+- Every photograph must have meaningful alt text. Keep album titles and reflections concise and personal.
+
+---
+
 ## Components
 
 ### Seal stamp
@@ -227,7 +246,9 @@ The site uses motion as editorial punctuation, not spectacle.
 |------|------|
 | `index.html` | Canonical design reference |
 | `sf6.html` | Subpage example following this system |
+| `life.html` | Page-turning visual journal |
 | `photos/me.jpg` | Profile asset |
+| `photos/life/` | Future visual-journal photographs |
 | `README.md` | This design guide |
 
 When in doubt, open `index.html` and match it first — then update this README if the system intentionally evolves.
